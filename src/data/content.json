@@ -388,7 +388,7 @@
     }
   ],
   "soutien": {
-    "artists_image": "/images/soutien.jpeg",
+    "artists_image": "/images/soutien.jpg",
     "holiday_camps_image": "/images/sia.jpeg"
   },
   "gallery": [
@@ -397,7 +397,7 @@
       "type": "image",
       "category": "Concerts",
       "title": "Soirée de soutien aux artistes",
-      "url": "/images/soutien.jpeg"
+      "url": "/images/soutien.jpg"
     },
     {
       "id": 2,

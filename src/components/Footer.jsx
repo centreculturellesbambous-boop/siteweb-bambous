@@ -35,9 +35,15 @@ const Footer = () => {
                         Ensemble pour la promotion de la culture.
                     </p>
                     <div className="social-links">
-                        <a href={siteMetadata.contact.socials.facebook} target="_blank" rel="noopener noreferrer"><Facebook /></a>
-                        <a href={siteMetadata.contact.socials.instagram} target="_blank" rel="noopener noreferrer"><Instagram /></a>
-                        <a href={siteMetadata.contact.socials.youtube} target="_blank" rel="noopener noreferrer"><Youtube /></a>
+                        {siteMetadata.contact.socials.facebook && siteMetadata.contact.socials.facebook !== '#' && (
+                            <a href={siteMetadata.contact.socials.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Facebook /></a>
+                        )}
+                        {siteMetadata.contact.socials.instagram && siteMetadata.contact.socials.instagram !== '#' && (
+                            <a href={siteMetadata.contact.socials.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Instagram /></a>
+                        )}
+                        {siteMetadata.contact.socials.youtube && siteMetadata.contact.socials.youtube !== '#' && (
+                            <a href={siteMetadata.contact.socials.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube"><Youtube /></a>
+                        )}
                     </div>
                 </div>
 

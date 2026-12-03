@@ -82,7 +82,7 @@ const AdminPage = () => {
         date: new Date().toISOString().split('T')[0],
         time: '19:30',
         description: '',
-        image: '/images/slider1.jpg'
+        image: '/images/home.jpeg'
     });
 
     // Modal Gallery State
@@ -91,7 +91,7 @@ const AdminPage = () => {
         title: '',
         category: 'Spectacle',
         type: 'image',
-        url: '/images/slider1.jpg'
+        url: '/images/home.jpeg'
     });
 
     // Site Content State
@@ -180,7 +180,7 @@ const AdminPage = () => {
                 date: article.date || new Date().toISOString().split('T')[0],
                 author: article.author || 'Centre Culturel Les Bambous',
                 authorRole: article.authorRole || 'Équipe de rédaction',
-                coverImage: article.coverImage || '/images/AMAZONE DE SYA 02.jpeg',
+                coverImage: article.coverImage || '/images/AMAZONE DE SIA 02.jpeg',
                 excerpt: article.excerpt || '',
                 content: article.content || ''
             });
@@ -192,7 +192,7 @@ const AdminPage = () => {
                 date: new Date().toISOString().split('T')[0],
                 author: 'Centre Culturel Les Bambous',
                 authorRole: 'Équipe de rédaction',
-                coverImage: '/images/AMAZONE DE SYA 02.jpeg',
+                coverImage: '/images/AMAZONE DE SIA 02.jpeg',
                 excerpt: '',
                 content: ''
             });
@@ -257,7 +257,7 @@ const AdminPage = () => {
                 date: new Date().toISOString().split('T')[0],
                 time: '19:30',
                 description: '',
-                image: '/images/slider1.jpg'
+                image: '/images/home.jpeg'
             });
         }
     };
@@ -285,7 +285,7 @@ const AdminPage = () => {
                 title: '',
                 category: 'Spectacle',
                 type: 'image',
-                url: '/images/slider1.jpg'
+                url: '/images/home.jpeg'
             });
         }
     };
@@ -524,7 +524,7 @@ const AdminPage = () => {
                                             <tr key={art.id}>
                                                 <td className="col-img">
                                                     <img
-                                                        src={art.coverImage || '/images/AMAZONE DE SYA 02.jpeg'}
+                                                        src={art.coverImage || '/images/AMAZONE DE SIA 02.jpeg'}
                                                         alt={art.title}
                                                         className="table-thumb"
                                                     />

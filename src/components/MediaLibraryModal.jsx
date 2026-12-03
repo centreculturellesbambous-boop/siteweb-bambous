@@ -33,7 +33,9 @@ const MediaLibraryModal = ({ isOpen, onClose, onSelectImage, currentUrl = '' }) 
         try {
             const saved = localStorage.getItem('bambous_custom_media_items');
             if (saved) return [...DEFAULT_MEDIA_ITEMS, ...JSON.parse(saved)];
-        } catch { }
+        } catch (err) {
+            console.warn('[MediaLibrary] Impossible de lire le cache local :', err);
+        }
         return DEFAULT_MEDIA_ITEMS;
     });
 
@@ -74,7 +76,9 @@ const MediaLibraryModal = ({ isOpen, onClose, onSelectImage, currentUrl = '' }) 
             try {
                 const customOnly = updated.filter(i => String(i.id).startsWith('custom_'));
                 localStorage.setItem('bambous_custom_media_items', JSON.stringify(customOnly));
-            } catch { }
+            } catch (err) {
+                console.warn('[MediaLibrary] Impossible de sauvegarder le média localement :', err);
+            }
             handleSelect(newUrl);
         };
         reader.readAsDataURL(file);

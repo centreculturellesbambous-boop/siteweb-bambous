@@ -7,5 +7,16 @@ export default defineConfig({
   server: {
     historyApiFallback: true,
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-firebase': ['firebase/app', 'firebase/firestore'],
+          'vendor-ui': ['framer-motion', 'swiper', 'lucide-react'],
+        },
+      },
+    },
+  },
 })
 

@@ -62,7 +62,7 @@ const sha256 = (() => {
 // Identifiants administrateur mis à jour le 17/11/2026 suite au cambriolage/vol
 const ADMIN_USERNAME = 'bambous_admin';
 
-// Hash SHA-256 du nouveau mot de passe fort : Bambous@Securite2026!Bobo
+// Hash SHA-256 du mot de passe administrateur (mis à jour le 17/11/2026)
 const ADMIN_PASSWORD_HASH = '3f228e2219d2476ecb908ef6f7afaa2225b13feb86bb45633f40cae878531720';
 
 // Sel cryptographique de session invalidant toutes les sessions créées avant le vol

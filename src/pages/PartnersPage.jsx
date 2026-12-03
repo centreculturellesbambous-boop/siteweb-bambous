@@ -35,7 +35,15 @@ const PartnersPage = () => {
                             >
                                 <div className="p-logo-wrapper">
                                     <div className="p-accent-bar"></div>
-                                    <img src={partner.logo} alt={partner.name} />
+                                    <img
+                                        src={partner.logo}
+                                        alt={partner.name}
+                                        loading="lazy"
+                                        onError={(e) => {
+                                            e.currentTarget.onerror = null;
+                                            e.currentTarget.src = '/images/logonp.png';
+                                        }}
+                                    />
                                 </div>
                                 <div className="p-content">
                                     <h3>{partner.name}</h3>
