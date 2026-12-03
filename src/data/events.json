@@ -233,5 +233,15 @@
     "status": "upcoming",
     "description": "EXPOSITION D'ART PLASTIQUE DES ENFANTS DU CAMP VACANCES CULTURE !\n\nSous le patronage de la Camarade Christiane SANON, DG de la SNC (Patronne de l'événement).\n\n📅 Dates : Du 09 au 19 Décembre 2026\n🕘 Horaires d'exposition : De 9H00 à 17H00\n🎨 Vernissage : Mercredi 09 Décembre 2026 à 15H00\n🎉 Cérémonie de clôture : Samedi 19 Décembre 2026 à 15H00\n📍 Lieu : Musée Communal Sogossira Sanon — Bobo-Dioulasso\n\nOrganisée par :\n• L'Association Nyogonben\n• Le Centre Culturel Les Bambous Idrissa Koné\n• Le Musée Communal Sogossira Sanon\n• Ouadiata TRAORÉ et Boureima SANOGO\n\nPartenaire :\n• Semaine Nationale de la Culture (SNC)\n\n🌐 www.bambousbobo.com",
     "image": "https://raw.githubusercontent.com/centreculturellesbambous-boop/siteweb-bambous/main/public/images/expo-art-plastique-dec-2026.jpg"
+  },
+  {
+    "id": 127,
+    "title": "ATELIER DE DÉCORATION DE NOËL AUX BAMBOUS",
+    "category": "Atelier Enfants",
+    "date": "2026-12-21",
+    "time": "15:00",
+    "status": "upcoming",
+    "description": "Le Centre Culturel Les Bambous Idrissa Koné vous présente :\nATELIER DE DÉCORATION DE NOËL AUX BAMBOUS !\n\n🎨 Dirigé par : Ouadiata TRAORÉ et Boureima SANOGO\n👶 Public : Ouvert aux enfants à partir de 4 ans (ou 3 ans accompagné d'un parent)\n\n📅 Dates : Lundi 21 et Mardi 22 Décembre 2026\n⏰ Horaires : De 15H00 à 17H30\n🎟️ Tarif : 2 000 F CFA (matériel et goûter compris)\n📍 Lieu : Centre Culturel Les Bambous Idrissa Koné — Secteur 1, Rue Bakoli Barro (Bobo-Dioulasso)\n\nPartenaires :\n• Association Nyogonben\n• Meyrin • Ville de Carouge • Ville de Lancy\n• Semaine Nationale de la Culture (SNC)\n\n📞 Infos & Inscriptions :\n+226 65 31 14 33 / +226 72 48 32 21\n🌐 www.bambousbobo.com",
+    "image": "https://raw.githubusercontent.com/centreculturellesbambous-boop/siteweb-bambous/main/public/images/atelier-decoration-noel-2026.jpg"
   }
 ]
