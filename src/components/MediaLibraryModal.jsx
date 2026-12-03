@@ -23,7 +23,8 @@ const DEFAULT_MEDIA_ITEMS = [
     { id: 16, label: 'Tremplin des Artistes — Les Frères Unis', category: 'Spectacle', url: '/images/freres-unis-novembre-2026.jpg' },
     { id: 17, label: "Sortie de Résidence Slam — De l'ombre à la Lumière", category: 'Spectacle', url: '/images/sortie-residence-slam-2026.jpg' },
     { id: 18, label: 'Cours de Danse Traditionnelle — Farage Barka', category: 'Cours', url: '/images/cours-danse-traditionnelle.jpg' },
-    { id: 19, label: 'Cours de Musique & de Chant', category: 'Cours', url: '/images/cours-musique-chant.jpg' }
+    { id: 19, label: 'Cours de Musique & de Chant', category: 'Cours', url: '/images/cours-musique-chant.jpg' },
+    { id: 20, label: "Exposition d'Art Plastique — Camp Vacances Culture", category: 'Spectacle', url: '/images/expo-art-plastique-dec-2026.jpg' }
 ];
 
 const CATEGORIES = ['Tous', 'Bâtiment', 'Spectacle', 'Cours', 'Artistes', 'Perso'];
