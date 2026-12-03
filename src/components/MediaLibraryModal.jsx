@@ -1,7 +1,8 @@
 import React, { useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Search, Upload, Check, Copy, FolderPlus, Image as ImageIcon } from 'lucide-react';
+import { X, Search, Upload, Check, Copy, FolderPlus, Image as ImageIcon, Video } from 'lucide-react';
+import { compressImageFile, uploadToFreeCloudinaryIfConfigured } from '../lib/mediaUtils';
 import '../styles/MediaLibraryModal.css';
 
 const DEFAULT_MEDIA_ITEMS = [
@@ -31,9 +32,9 @@ const DEFAULT_MEDIA_ITEMS = [
     { id: 24, label: 'Tremplin des Artistes — Les Frères Unis (04 Déc. 2026)', category: 'Spectacle', url: '/images/freres-unis-decembre-2026.jpg' }
 ];
 
-const CATEGORIES = ['Tous', 'Bâtiment', 'Spectacle', 'Cours', 'Artistes', 'Perso'];
+const CATEGORIES = ['Tous', 'Bâtiment', 'Spectacle', 'Cours', 'Artistes', 'Vidéo', 'Perso'];
 
-const MediaLibraryModal = ({ isOpen, onClose, onSelectImage, currentUrl = '' }) => {
+const MediaLibraryModal = ({ isOpen, onClose, onSelectImage, currentUrl = '', acceptVideos = true }) => {
     const [mediaItems, setMediaItems] = useState(() => {
         try {
             const saved = localStorage.getItem('bambous_custom_media_items');
@@ -49,6 +50,8 @@ const MediaLibraryModal = ({ isOpen, onClose, onSelectImage, currentUrl = '' }) 
     const [customUrlInput, setCustomUrlInput] = useState('');
     const [copiedUrl, setCopiedUrl] = useState(null);
     const [isDragging, setIsDragging] = useState(false);
+    const [isProcessing, setIsProcessing] = useState(false);
+    const [uploadNotice, setUploadNotice] = useState('');
     const fileInputRef = useRef(null);
 
     if (!isOpen) return null;
@@ -65,28 +68,58 @@ const MediaLibraryModal = ({ isOpen, onClose, onSelectImage, currentUrl = '' }) 
         onClose();
     };
 
-    const processFile = (file) => {
-        if (!file || !file.type.startsWith('image/')) return;
-        const reader = new FileReader();
-        reader.onload = (e) => {
-            const newUrl = e.target.result;
+    const processFile = async (file) => {
+        if (!file) return;
+        const isImg = file.type.startsWith('image/');
+        const isVid = file.type.startsWith('video/');
+        if (!isImg && !isVid) {
+            setUploadNotice('Format non supporté. Choisissez une image ou une vidéo.');
+            return;
+        }
+
+        setIsProcessing(true);
+        setUploadNotice('');
+
+        try {
+            let finalUrl = await uploadToFreeCloudinaryIfConfigured(file);
+
+            if (!finalUrl && isImg) {
+                finalUrl = await compressImageFile(file, { maxWidth: 1280, quality: 0.78 });
+            } else if (!finalUrl && isVid) {
+                if (file.size > 4 * 1024 * 1024) {
+                    setUploadNotice('Vidéo > 4 Mo : pour rester 100 % gratuit, publiez-la sur YouTube/Facebook et collez son lien ci-dessous.');
+                    setIsProcessing(false);
+                    return;
+                }
+                finalUrl = await new Promise((res, rej) => {
+                    const reader = new FileReader();
+                    reader.onload = (ev) => res(ev.target.result);
+                    reader.onerror = rej;
+                    reader.readAsDataURL(file);
+                });
+            }
+
             const newItem = {
                 id: `custom_${Date.now()}`,
-                label: file.name.replace(/\.[^/.]+$/, ""),
-                category: 'Perso',
-                url: newUrl
+                label: file.name.replace(/\.[^/.]+$/, ''),
+                category: isVid ? 'Vidéo' : 'Perso',
+                mediaType: isVid ? 'video' : 'image',
+                url: finalUrl,
             };
             const updated = [newItem, ...mediaItems];
             setMediaItems(updated);
             try {
-                const customOnly = updated.filter(i => String(i.id).startsWith('custom_'));
+                const customOnly = updated.filter(i => String(i.id).startsWith('custom_')).slice(0, 15);
                 localStorage.setItem('bambous_custom_media_items', JSON.stringify(customOnly));
             } catch (err) {
                 console.warn('[MediaLibrary] Impossible de sauvegarder le média localement :', err);
             }
-            handleSelect(newUrl);
-        };
-        reader.readAsDataURL(file);
+            handleSelect(finalUrl);
+        } catch (err) {
+            setUploadNotice(err.message || 'Erreur lors du traitement du fichier.');
+        } finally {
+            setIsProcessing(false);
+        }
     };
 
     const handleFileChange = (e) => {
@@ -177,32 +210,44 @@ const MediaLibraryModal = ({ isOpen, onClose, onSelectImage, currentUrl = '' }) 
                         <input
                             type="file"
                             ref={fileInputRef}
-                            accept="image/*"
+                            accept={acceptVideos ? 'image/*,video/mp4,video/webm' : 'image/*'}
                             onChange={handleFileChange}
                             style={{ display: 'none' }}
                         />
                         <div className="dropzone-info">
                             <FolderPlus size={24} className="upload-icon" />
-                            <span>Glissez-déposez une photo ici ou </span>
+                            <span>
+                                {isProcessing
+                                    ? 'Compression et optimisation en cours...'
+                                    : acceptVideos
+                                        ? 'Glissez-déposez une photo ou courte vidéo ici, ou '
+                                        : 'Glissez-déposez une photo ici ou '}
+                            </span>
                             <button
                                 type="button"
                                 className="btn-browse-file"
+                                disabled={isProcessing}
                                 onClick={() => fileInputRef.current?.click()}
                             >
                                 <Upload size={14} /> Parcourir vos fichiers...
                             </button>
                         </div>
                     </div>
+                    {uploadNotice && (
+                        <div style={{ padding: '0.6rem 1rem', margin: '0 1.25rem 0.75rem', borderRadius: '8px', background: 'rgba(245,158,11,0.15)', color: '#fbbf24', fontSize: '0.85rem' }}>
+                            {uploadNotice}
+                        </div>
+                    )}
 
                     {/* Custom URL form */}
                     <form onSubmit={handleAddCustomUrl} className="custom-url-form">
                         <input
                             type="text"
-                            placeholder="Ou coller une URL d'image externe (https://...)"
+                            placeholder="Ou coller une URL d'image ou vidéo YouTube / MP4 (https://...)"
                             value={customUrlInput}
                             onChange={(e) => setCustomUrlInput(e.target.value)}
                         />
-                        <button type="submit" className="btn-use-url">Utiliser cette URL</button>
+                        <button type="submit" className="btn-use-url">Utiliser ce lien</button>
                     </form>
 
                     {/* Media Grid */}
@@ -223,7 +268,13 @@ const MediaLibraryModal = ({ isOpen, onClose, onSelectImage, currentUrl = '' }) 
                                             onClick={() => handleSelect(item.url)}
                                         >
                                             <div className="media-thumb-wrapper">
-                                                <img src={item.url} alt={item.label} loading="lazy" />
+                                                {item.mediaType === 'video' ? (
+                                                    <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0f172a', color: '#22c55e' }}>
+                                                        <Video size={32} />
+                                                    </div>
+                                                ) : (
+                                                    <img src={item.url} alt={item.label} loading="lazy" />
+                                                )}
                                                 {isSelected && (
                                                     <div className="selected-badge">
                                                         <Check size={16} />

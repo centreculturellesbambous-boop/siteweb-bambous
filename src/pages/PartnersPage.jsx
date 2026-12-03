@@ -1,11 +1,22 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Handshake, Globe } from 'lucide-react';
-import content from '../data/content.json';
+import { subscribeToContent } from '../lib/contentService';
+import EditableText from '../components/EditableText';
+import initialContent from '../data/content.json';
 import '../styles/PartnersPage.css';
 
 const PartnersPage = () => {
-    const { partners } = content;
+    const [siteContent, setSiteContent] = useState(initialContent);
+
+    useEffect(() => {
+        const unsub = subscribeToContent(({ content }) => {
+            if (content) setSiteContent(content);
+        });
+        return () => unsub();
+    }, []);
+
+    const { partners = initialContent.partners } = siteContent;
 
     return (
         <div className="partners-page">
@@ -15,9 +26,19 @@ const PartnersPage = () => {
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                     >
-                        Réseau de Partenaires
+                        <EditableText
+                            fieldPath="partnersHeader.title"
+                            value={siteContent.partnersHeader?.title || 'Réseau de Partenaires'}
+                            label="Titre Page Partenaires"
+                        />
                     </motion.h1>
-                    <p className="subtitle text-white">L'alliance des forces vives pour la culture Idrissa Koné</p>
+                    <p className="subtitle text-white">
+                        <EditableText
+                            fieldPath="partnersHeader.subtitle"
+                            value={siteContent.partnersHeader?.subtitle || "L'alliance des forces vives pour la culture Idrissa Koné"}
+                            label="Sous-titre Page Partenaires"
+                        />
+                    </p>
                 </div>
             </section>
 

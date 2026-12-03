@@ -32,7 +32,11 @@ const Footer = () => {
                         </div>
                     </div>
                     <p className="footer-description">
-                        Ensemble pour la promotion de la culture.
+                        <EditableText
+                            fieldPath="siteMetadata.footerDescription"
+                            value={siteMetadata.footerDescription || 'Ensemble pour la promotion de la culture.'}
+                            label="Slogan Pied de page"
+                        />
                     </p>
                     <div className="social-links">
                         {siteMetadata.contact.socials.facebook && siteMetadata.contact.socials.facebook !== '#' && (

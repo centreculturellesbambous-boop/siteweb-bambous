@@ -33,7 +33,9 @@ import { subscribeToArticles, addArticle, updateArticle, deleteArticle } from '.
 import { subscribeToEvents, addEvent, deleteEvent } from '../lib/eventsService';
 import { subscribeToGallery, addGalleryItem, deleteGalleryItem } from '../lib/galleryService';
 import { subscribeToContent, updateFullContent } from '../lib/contentService';
+import { subscribeToCustomPages, saveCustomPage, deleteCustomPage } from '../lib/pagesService';
 import MediaLibraryModal from '../components/MediaLibraryModal';
+import PageBuilder from '../components/PageBuilder';
 import initialContent from '../data/content.json';
 import '../styles/AdminPage.css';
 
@@ -53,6 +55,8 @@ const AdminPage = () => {
     const [articles, setArticles] = useState([]);
     const [events, setEvents] = useState([]);
     const [gallery, setGallery] = useState([]);
+    const [customPages, setCustomPages] = useState([]);
+    const [editingPage, setEditingPage] = useState(null);
     const [blogSource, setBlogSource] = useState('local');
 
     // Filter/Search
@@ -130,11 +134,16 @@ const AdminPage = () => {
             setSiteContent(content);
         });
 
+        const unsubPages = subscribeToCustomPages(({ pages }) => {
+            setCustomPages(pages);
+        });
+
         return () => {
             unsubBlog();
             unsubEvents();
             unsubGallery();
             unsubContent();
+            unsubPages();
         };
     }, [isAdmin]);
 
@@ -514,7 +523,92 @@ const AdminPage = () => {
                         <Settings size={18} />
                         Textes & Infos du Site
                     </button>
+                    <button
+                        className={`admin-tab-btn ${activeTab === 'pages' ? 'active' : ''}`}
+                        onClick={() => setActiveTab('pages')}
+                    >
+                        <Sparkles size={18} />
+                        Créateur de Pages ({customPages.length})
+                    </button>
                 </div>
+
+                {/* ── ONGLET CRÉATEUR DE PAGES ── */}
+                {activeTab === 'pages' && (
+                    <div className="tab-content-panel">
+                        {editingPage ? (
+                            <PageBuilder
+                                page={editingPage}
+                                onCancel={() => setEditingPage(null)}
+                                onSave={async (pageData) => {
+                                    const res = await saveCustomPage(pageData);
+                                    if (res.success) {
+                                        showToast(`Page "${pageData.title}" enregistrée et publiée !`);
+                                        setEditingPage(null);
+                                    } else {
+                                        showToast('Erreur lors de la sauvegarde de la page.', 'error');
+                                    }
+                                }}
+                            />
+                        ) : (
+                            <div>
+                                <div className="action-bar">
+                                    <div>
+                                        <h3 style={{ margin: 0 }}>Pages personnalisées (Constructeur Drag & Drop)</h3>
+                                        <p style={{ margin: '0.25rem 0 0', color: '#94a3b8', fontSize: '0.9rem' }}>
+                                            Créez des pages illimitées avec photos, vidéos, textes et boutons par glisser-déposer.
+                                        </p>
+                                    </div>
+                                    <button
+                                        className="btn btn-primary"
+                                        onClick={() => setEditingPage({ title: '', slug: '', published: true, showInMenu: true })}
+                                    >
+                                        <Plus size={18} /> Créer une Nouvelle Page
+                                    </button>
+                                </div>
+
+                                {customPages.length === 0 ? (
+                                    <div className="empty-state" style={{ padding: '3rem', textAlign: 'center', color: '#94a3b8' }}>
+                                        <Sparkles size={40} style={{ marginBottom: '0.75rem', color: '#22c55e' }} />
+                                        <p>Aucune page personnalisée créée pour le moment. Cliquez sur &quot;Créer une Nouvelle Page&quot; pour démarrer !</p>
+                                    </div>
+                                ) : (
+                                    <div className="admin-items-list">
+                                        {customPages.map((pg) => (
+                                            <div key={pg.id} className="admin-item-card" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '1rem 1.25rem', gap: '1rem', flexWrap: 'wrap' }}>
+                                                <div>
+                                                    <h4 style={{ margin: 0 }}>{pg.title}</h4>
+                                                    <span style={{ fontSize: '0.85rem', color: '#94a3b8' }}>
+                                                        URL : <code>/p/{pg.slug}</code> • {pg.published ? '✅ Publiée' : '📝 Brouillon'} • {pg.showInMenu ? 'Dans le menu' : 'Hors menu'} • {(pg.blocks || []).length} bloc(s)
+                                                    </span>
+                                                </div>
+                                                <div style={{ display: 'flex', gap: '0.5rem' }}>
+                                                    <a href={`/p/${pg.slug}`} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">
+                                                        <Eye size={14} /> Voir
+                                                    </a>
+                                                    <button className="btn btn-primary btn-sm" onClick={() => setEditingPage(pg)}>
+                                                        <Edit3 size={14} /> Modifier (Drag & Drop)
+                                                    </button>
+                                                    <button
+                                                        className="btn btn-outline btn-sm"
+                                                        style={{ color: '#f87171', borderColor: 'rgba(248,113,113,0.4)' }}
+                                                        onClick={async () => {
+                                                            if (window.confirm(`Supprimer la page "${pg.title}" ?`)) {
+                                                                await deleteCustomPage(pg.id);
+                                                                showToast('Page supprimée.');
+                                                            }
+                                                        }}
+                                                    >
+                                                        <Trash2 size={14} />
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        )}
+                    </div>
+                )}
 
                 {/* ── ONGLET BLOG ── */}
                 {activeTab === 'blog' && (

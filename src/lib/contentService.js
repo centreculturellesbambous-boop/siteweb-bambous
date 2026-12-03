@@ -168,10 +168,22 @@ export const restorePreviousRevision = async () => {
 };
 
 export const updateFieldContent = async (fieldPath, newValue) => {
-    const current = loadLocalContent();
-    pushRevisionSnapshot(current);
+    let baseContent = loadLocalContent();
 
-    const updated = JSON.parse(JSON.stringify(current));
+    if (isConfigured && db) {
+        try {
+            const snap = await getDoc(doc(db, COLLECTION, DOC_ID));
+            if (snap.exists()) {
+                baseContent = { ...initialContent, ...snap.data() };
+            }
+        } catch (err) {
+            console.warn('[ContentService] Lecture distante impossible, repli local :', err);
+        }
+    }
+
+    pushRevisionSnapshot(baseContent);
+
+    const updated = JSON.parse(JSON.stringify(baseContent));
     setNestedValue(updated, fieldPath, newValue);
 
     saveLocalContent(updated);

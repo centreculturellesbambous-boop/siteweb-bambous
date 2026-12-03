@@ -22,6 +22,7 @@ const SoutienPage = lazy(() => import('./pages/SoutienPage'));
 const BlogPage = lazy(() => import('./pages/BlogPage'));
 const BlogDetailPage = lazy(() => import('./pages/BlogDetailPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
+const DynamicPage = lazy(() => import('./pages/DynamicPage'));
 
 // Glassmorphism Loading Fallback
 const PageLoader = () => (
@@ -86,6 +87,8 @@ function AppContent() {
             <Route path="/blog/:id" element={<BlogDetailPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/admin" element={<AdminPage />} />
+            <Route path="/p/:slug" element={<DynamicPage />} />
+            <Route path="/:slug" element={<DynamicPage />} />
             <Route path="*" element={
               <div style={{ minHeight: '60vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '4rem 1.5rem' }}>
                 <h1 style={{ fontSize: '4rem', fontWeight: 800, color: '#22c55e', marginBottom: '0.5rem' }}>404</h1>

@@ -3,6 +3,7 @@ import { Edit3, Check, X, Image as ImageIcon, Camera, Upload, FolderPlus } from 
 import { useAuth } from '../context/useAuth';
 import { useEditMode } from '../context/useEditMode';
 import { updateFieldContent } from '../lib/contentService';
+import { compressImageFile } from '../lib/mediaUtils';
 import MediaLibraryModal from './MediaLibraryModal';
 import '../styles/EditableText.css';
 
@@ -65,14 +66,19 @@ const EditableText = ({
         setIsEditing(false);
     };
 
-    // Process file select or drag drop
-    const processImageFile = (file) => {
+    // Process file select or drag drop with automatic browser-side compression
+    const processImageFile = async (file) => {
         if (!file || !file.type.startsWith('image/')) return;
-        const reader = new FileReader();
-        reader.onload = (uploadEvent) => {
-            setEditValue(uploadEvent.target.result);
-        };
-        reader.readAsDataURL(file);
+        try {
+            const compressed = await compressImageFile(file, { maxWidth: 1280, quality: 0.78 });
+            setEditValue(compressed);
+        } catch {
+            const reader = new FileReader();
+            reader.onload = (uploadEvent) => {
+                setEditValue(uploadEvent.target.result);
+            };
+            reader.readAsDataURL(file);
+        }
     };
 
     const handleFileSelect = (e) => {
