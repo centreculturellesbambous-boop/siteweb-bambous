@@ -38,12 +38,13 @@ import initialContent from '../data/content.json';
 import '../styles/AdminPage.css';
 
 const AdminPage = () => {
-    const { isAdmin, login, logout } = useAuth();
+    const { isAdmin, login, loginWithGoogle, logout } = useAuth();
 
     // Connexion State
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [authError, setAuthError] = useState('');
+    const [authLoading, setAuthLoading] = useState(false);
 
     // Active Tab: 'blog' | 'events' | 'gallery'
     const [activeTab, setActiveTab] = useState('blog');
@@ -138,14 +139,28 @@ const AdminPage = () => {
     }, [isAdmin]);
 
     // Handle Login
-    const handleLoginSubmit = (e) => {
+    const handleLoginSubmit = async (e) => {
         e.preventDefault();
         setAuthError('');
-        const res = login(username, password);
+        setAuthLoading(true);
+        const res = await login(username, password);
+        setAuthLoading(false);
         if (!res.success) {
             setAuthError(res.message);
         } else {
             showToast('Connexion réussie ! Bienvenue dans votre espace administration.');
+        }
+    };
+
+    const handleGoogleLogin = async () => {
+        setAuthError('');
+        setAuthLoading(true);
+        const res = await loginWithGoogle();
+        setAuthLoading(false);
+        if (!res.success) {
+            setAuthError(res.message);
+        } else {
+            showToast('Connexion Google réussie ! Bienvenue dans votre espace administration.');
         }
     };
 
@@ -333,15 +348,16 @@ const AdminPage = () => {
 
                     <form onSubmit={handleLoginSubmit} className="login-form">
                         <div className="form-group">
-                            <label htmlFor="username">Identifiant</label>
+                            <label htmlFor="username">Adresse e-mail administrateur</label>
                             <input
                                 id="username"
-                                type="text"
+                                type="email"
                                 className="form-control"
-                                placeholder="Entrez votre identifiant"
+                                placeholder="fasoads@icloud.com"
                                 value={username}
                                 onChange={(e) => setUsername(e.target.value)}
                                 required
+                                disabled={authLoading}
                             />
                         </div>
 
@@ -355,11 +371,28 @@ const AdminPage = () => {
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                                 required
+                                disabled={authLoading}
                             />
                         </div>
 
-                        <button type="submit" className="btn btn-primary btn-block btn-login">
-                            <Lock size={18} /> Se connecter à l'Espace Admin
+                        <button type="submit" className="btn btn-primary btn-block btn-login" disabled={authLoading}>
+                            <Lock size={18} /> {authLoading ? 'Connexion en cours...' : "Se connecter à l'Espace Admin"}
+                        </button>
+
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', margin: '0.75rem 0', color: '#64748b', fontSize: '0.85rem' }}>
+                            <span style={{ flex: 1, height: '1px', background: 'rgba(148,163,184,0.25)' }} />
+                            <span>ou</span>
+                            <span style={{ flex: 1, height: '1px', background: 'rgba(148,163,184,0.25)' }} />
+                        </div>
+
+                        <button
+                            type="button"
+                            onClick={handleGoogleLogin}
+                            className="btn btn-outline btn-block"
+                            disabled={authLoading}
+                            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem' }}
+                        >
+                            Continuer avec Google
                         </button>
                     </form>
                 </motion.div>

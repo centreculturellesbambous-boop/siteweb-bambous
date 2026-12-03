@@ -7,6 +7,7 @@
 
 import { initializeApp } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore';
+import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 
 const firebaseConfig = {
     apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -23,10 +24,13 @@ const isConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId &
 
 let app = null;
 let db = null;
+let auth = null;
+const googleProvider = new GoogleAuthProvider();
 
 if (isConfigured) {
     app = initializeApp(firebaseConfig);
     db = getFirestore(app);
+    auth = getAuth(app);
 } else {
     console.warn(
         '[Firebase] Configuration manquante. Ajoutez vos clés Firebase dans le fichier .env.\n' +
@@ -34,4 +38,4 @@ if (isConfigured) {
     );
 }
 
-export { db, isConfigured };
+export { db, auth, googleProvider, isConfigured };
