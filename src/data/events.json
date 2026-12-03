@@ -243,5 +243,25 @@
     "status": "upcoming",
     "description": "Le Centre Culturel Les Bambous Idrissa Koné vous présente :\nATELIER DE DÉCORATION DE NOËL AUX BAMBOUS !\n\n🎨 Dirigé par : Ouadiata TRAORÉ et Boureima SANOGO\n👶 Public : Ouvert aux enfants à partir de 4 ans (ou 3 ans accompagné d'un parent)\n\n📅 Dates : Lundi 21 et Mardi 22 Décembre 2026\n⏰ Horaires : De 15H00 à 17H30\n🎟️ Tarif : 2 000 F CFA (matériel et goûter compris)\n📍 Lieu : Centre Culturel Les Bambous Idrissa Koné — Secteur 1, Rue Bakoli Barro (Bobo-Dioulasso)\n\nPartenaires :\n• Association Nyogonben\n• Meyrin • Ville de Carouge • Ville de Lancy\n• Semaine Nationale de la Culture (SNC)\n\n📞 Infos & Inscriptions :\n+226 65 31 14 33 / +226 72 48 32 21\n🌐 www.bambousbobo.com",
     "image": "https://raw.githubusercontent.com/centreculturellesbambous-boop/siteweb-bambous/main/public/images/atelier-decoration-noel-2026.jpg"
+  },
+  {
+    "id": 128,
+    "title": "NOËL DES ENFANTS AUX BAMBOUS",
+    "category": "Spectacle Enfants",
+    "date": "2026-12-23",
+    "time": "14:00",
+    "status": "upcoming",
+    "description": "Le Centre Culturel Les Bambous Idrissa Koné vous présente :\nNOËL DES ENFANTS AUX BAMBOUS !\n\n📅 Date : Mercredi 23 Décembre 2026\n⏰ Horaires : De 14H00 à 18H00\n🎟️ Entrée : 2 000 F CFA\n📍 Lieu : Centre Culturel Les Bambous Idrissa Koné — Bobo-Dioulasso\n\n🎄 Au Programme :\n• Spectacle Enfants\n• Danse\n• Fanfare\n• Le Père Noël et ses Lutins\n• Stands : Pâtisserie, Boissons, Barbe à Papa, Artisanat\n\nPartenaires :\n• Association Nyogonben\n• Meyrin • Ville de Carouge • Ville de Lancy\n• Semaine Nationale de la Culture (SNC)\n\n📞 Contacts & Infoline :\n+226 65 31 14 33 / +226 72 48 32 21\n🌐 www.bambousbobo.com",
+    "image": "https://raw.githubusercontent.com/centreculturellesbambous-boop/siteweb-bambous/main/public/images/noel-des-enfants-2026.jpg"
+  },
+  {
+    "id": 129,
+    "title": "KAS BOVEN EN CONCERT LIVE",
+    "category": "CONCERT LIVE",
+    "date": "2026-12-05",
+    "time": "20:00",
+    "status": "upcoming",
+    "description": "Le Centre Culturel Les Bambous Idrissa Koné vous présente :\nKAS BOVEN EN CONCERT LIVE !\n\n📅 Date : Samedi 05 Décembre 2026\n⏰ Heure : À partir de 20H00\n📍 Lieu : Sur la Grande Scène — Centre Culturel Les Bambous Idrissa Koné (Bobo-Dioulasso)\n🎟️ Entrée : 2 000 F CFA\n\nPartenaires :\n• Association Nyogonben\n• Semaine Nationale de la Culture (SNC)\n\n📞 Contact & Réservations :\n+226 65 31 14 33 / +226 72 48 32 21\n🌐 www.bambousbobo.com",
+    "image": "https://raw.githubusercontent.com/centreculturellesbambous-boop/siteweb-bambous/main/public/images/kas-boven-concert-2026.jpg"
   }
 ]
