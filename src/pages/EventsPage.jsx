@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Calendar as CalendarIcon, Clock } from 'lucide-react';
 import EventCard from '../components/EventCard';
 import { subscribeToContent } from '../lib/contentService';
+import { subscribeToEvents } from '../lib/eventsService';
 import initialContent from '../data/content.json';
 import extraEvents from '../data/events.json';
 import '../styles/EventsPage.css';
@@ -16,23 +17,32 @@ const computeStatus = (dateStr) => {
     return eventDate < today ? 'recent' : 'upcoming';
 };
 
-// Fusion content.json + events.json (sans doublon)
-const loadAllEvents = (contentData) => {
+// Fusion Firestore events + content.json + events.json (sans doublon)
+const loadAllEvents = (contentData, firestoreEvents = []) => {
     const baseEvents = (contentData && contentData.events) || initialContent.events || [];
-    const baseIds = new Set(baseEvents.map(e => String(e.id)));
-    const newOnes = extraEvents.filter(e => !baseIds.has(String(e.id)));
-    return [...baseEvents, ...newOnes];
+    const seen = new Set(firestoreEvents.map(e => String(e.id)));
+    const fromContent = baseEvents.filter(e => !seen.has(String(e.id)));
+    fromContent.forEach(e => seen.add(String(e.id)));
+    const newOnes = extraEvents.filter(e => !seen.has(String(e.id)));
+    return [...firestoreEvents, ...fromContent, ...newOnes];
 };
 
 // ─── Composant principal ───────────────────────────────────────────────────────
 const EventsPage = () => {
     const [siteContent, setSiteContent] = useState(initialContent);
+    const [firestoreEvents, setFirestoreEvents] = useState([]);
 
     useEffect(() => {
-        const unsub = subscribeToContent(({ content }) => {
+        const unsubContent = subscribeToContent(({ content }) => {
             if (content) setSiteContent(content);
         });
-        return () => unsub();
+        const unsubEvents = subscribeToEvents(({ events }) => {
+            if (Array.isArray(events)) setFirestoreEvents(events);
+        });
+        return () => {
+            unsubContent();
+            unsubEvents();
+        };
     }, []);
 
     const [filter, setFilter] = useState('Tous');
@@ -43,8 +53,8 @@ const EventsPage = () => {
 
     // ─── Filtres dynamiques ──────────────────────────────────────────────────
     const allEvents = useMemo(() =>
-        loadAllEvents(siteContent).map(e => ({ ...e, status: computeStatus(e.date) })),
-        [siteContent]);
+        loadAllEvents(siteContent, firestoreEvents).map(e => ({ ...e, status: computeStatus(e.date) })),
+        [siteContent, firestoreEvents]);
 
     const upcomingEvents = useMemo(() =>
         allEvents

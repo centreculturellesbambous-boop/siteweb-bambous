@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     Maximize2, X, Play,
     Image as ImageIcon, Youtube,
     ChevronLeft, ChevronRight, CalendarDays
 } from 'lucide-react';
+import { subscribeToGallery } from '../lib/galleryService';
 import galleryItems from '../data/gallery.json';
 import '../styles/GalleryPage.css';
 
@@ -107,9 +108,23 @@ const Lightbox = ({ item, onClose, onPrev, onNext, total, currentIndex }) => {
 const GalleryPage = () => {
     const [filter, setFilter] = useState('Tous');
     const [selectedIndex, setSelectedIndex] = useState(null);
+    const [remoteGallery, setRemoteGallery] = useState([]);
+
+    useEffect(() => {
+        const unsub = subscribeToGallery(({ items }) => {
+            if (Array.isArray(items)) setRemoteGallery(items);
+        });
+        return () => unsub();
+    }, []);
+
+    const allGalleryItems = useMemo(() => {
+        const seen = new Set(remoteGallery.map(i => String(i.id || i.url)));
+        const fallback = galleryItems.filter(i => !seen.has(String(i.id || i.url)));
+        return [...remoteGallery, ...fallback];
+    }, [remoteGallery]);
 
     // Tri par date décroissante (plus récent en premier)
-    const sortedItems = [...galleryItems].sort((a, b) => {
+    const sortedItems = [...allGalleryItems].sort((a, b) => {
         if (!a.date && !b.date) return 0;
         if (!a.date) return 1;
         if (!b.date) return -1;
@@ -121,8 +136,8 @@ const GalleryPage = () => {
         : sortedItems.filter(i => i.category === filter);
 
     const countOf = (cat) => cat === 'Tous'
-        ? galleryItems.length
-        : galleryItems.filter(i => i.category === cat).length;
+        ? allGalleryItems.length
+        : allGalleryItems.filter(i => i.category === cat).length;
 
     const openLightbox = (index) => setSelectedIndex(index);
     const closeLightbox = () => setSelectedIndex(null);

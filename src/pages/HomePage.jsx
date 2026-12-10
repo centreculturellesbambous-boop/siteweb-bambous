@@ -8,6 +8,7 @@ import EventCard from '../components/EventCard';
 import InlineAdminBar from '../components/InlineAdminBar';
 import EditableText from '../components/EditableText';
 import { subscribeToContent } from '../lib/contentService';
+import { subscribeToEvents } from '../lib/eventsService';
 import initialContent from '../data/content.json';
 import extraEvents from '../data/events.json';
 import '../styles/HomePage.css';
@@ -21,29 +22,38 @@ const computeStatus = (dateStr) => {
     return eventDate < today ? 'recent' : 'upcoming';
 };
 
-const loadAllEvents = (contentData) => {
+const loadAllEvents = (contentData, firestoreEvents = []) => {
     const baseEvents = contentData.events || [];
-    const baseIds = new Set(baseEvents.map(e => String(e.id)));
-    const newOnes = extraEvents.filter(e => !baseIds.has(String(e.id)));
-    return [...baseEvents, ...newOnes];
+    const seen = new Set(firestoreEvents.map(e => String(e.id)));
+    const fromContent = baseEvents.filter(e => !seen.has(String(e.id)));
+    fromContent.forEach(e => seen.add(String(e.id)));
+    const newOnes = extraEvents.filter(e => !seen.has(String(e.id)));
+    return [...firestoreEvents, ...fromContent, ...newOnes];
 };
 
 const HomePage = () => {
     const [siteContent, setSiteContent] = useState(initialContent);
+    const [firestoreEvents, setFirestoreEvents] = useState([]);
 
     useEffect(() => {
-        const unsub = subscribeToContent(({ content }) => {
+        const unsubContent = subscribeToContent(({ content }) => {
             setSiteContent(content);
         });
-        return () => unsub();
+        const unsubEvents = subscribeToEvents(({ events }) => {
+            if (Array.isArray(events)) setFirestoreEvents(events);
+        });
+        return () => {
+            unsubContent();
+            unsubEvents();
+        };
     }, []);
 
     const { home, spaces } = siteContent;
 
     // Tous les événements avec statut recalculé dynamiquement
     const allEvents = useMemo(() =>
-        loadAllEvents(siteContent).map(e => ({ ...e, status: computeStatus(e.date) })),
-        [siteContent]);
+        loadAllEvents(siteContent, firestoreEvents).map(e => ({ ...e, status: computeStatus(e.date) })),
+        [siteContent, firestoreEvents]);
 
     // À venir : du plus proche au plus lointain
     const upcomingEvents = useMemo(() =>

@@ -3,16 +3,19 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Calendar, Clock, Tag, ArrowLeft, MapPin, Share2, Phone, X, Check, ZoomIn } from 'lucide-react';
 import { subscribeToContent } from '../lib/contentService';
+import { subscribeToEvents } from '../lib/eventsService';
 import initialContent from '../data/content.json';
 import extraEvents from '../data/events.json';
 import '../styles/EventDetailPage.css';
 
-// ── Fusion des deux sources ──────────────────────────────────────────────────
-const loadAllEvents = (contentData) => {
+// ── Fusion des sources ──────────────────────────────────────────────────────
+const loadAllEvents = (contentData, firestoreEvents = []) => {
     const baseEvents = (contentData && contentData.events) || initialContent.events || [];
-    const baseIds = new Set(baseEvents.map(e => String(e.id)));
-    const newOnes = extraEvents.filter(e => !baseIds.has(String(e.id)));
-    return [...baseEvents, ...newOnes];
+    const seen = new Set(firestoreEvents.map(e => String(e.id)));
+    const fromContent = baseEvents.filter(e => !seen.has(String(e.id)));
+    fromContent.forEach(e => seen.add(String(e.id)));
+    const newOnes = extraEvents.filter(e => !seen.has(String(e.id)));
+    return [...firestoreEvents, ...fromContent, ...newOnes];
 };
 
 // ── Rendu de la description (supporte \n et listes à puces) ─────────────────
@@ -148,15 +151,22 @@ const EventDetailPage = () => {
     const navigate = useNavigate();
     const [isLightboxOpen, setIsLightboxOpen] = useState(false);
     const [siteContent, setSiteContent] = useState(initialContent);
+    const [firestoreEvents, setFirestoreEvents] = useState([]);
 
     useEffect(() => {
-        const unsub = subscribeToContent(({ content }) => {
+        const unsubContent = subscribeToContent(({ content }) => {
             if (content) setSiteContent(content);
         });
-        return () => unsub();
+        const unsubEvents = subscribeToEvents(({ events }) => {
+            if (Array.isArray(events)) setFirestoreEvents(events);
+        });
+        return () => {
+            unsubContent();
+            unsubEvents();
+        };
     }, []);
 
-    const allEvents = useMemo(() => loadAllEvents(siteContent), [siteContent]);
+    const allEvents = useMemo(() => loadAllEvents(siteContent, firestoreEvents), [siteContent, firestoreEvents]);
     const event = allEvents.find(e => String(e.id) === id);
 
     if (!event) {
