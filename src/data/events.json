@@ -283,5 +283,15 @@
     "status": "upcoming",
     "description": "Le Centre Culturel Les Bambous Idrissa Koné vous présente :\nSADA BA EN CONCERT LIVE !\n\n📅 Date : Samedi 19 Décembre 2026\n⏰ Heure : À partir de 21H00\n📍 Lieu : Sur la Grande Scène — Centre Culturel Les Bambous Idrissa Koné (Bobo-Dioulasso)\n🎟️ Entrée : 1 000 F CFA\n\nPartenaires :\n• Association Nyogonben\n• Semaine Nationale de la Culture (SNC)\n\n📞 Contact & Réservations :\n+226 65 31 14 33 / +226 72 48 32 21\n🌐 www.bambousbobo.com",
     "image": "https://raw.githubusercontent.com/centreculturellesbambous-boop/siteweb-bambous/main/public/images/sada-ba-19-decembre-2026.jpg"
+  },
+  {
+    "id": 132,
+    "title": "SADA BA — CONCERT LIVE SPÉCIAL RÉVEILLON",
+    "category": "CONCERT LIVE",
+    "date": "2026-12-31",
+    "time": "21:00",
+    "status": "upcoming",
+    "description": "Le Centre Culturel Les Bambous Idrissa Koné vous présente :\nSADA BA EN CONCERT LIVE — SPÉCIAL RÉVEILLON !\n\n📅 Date : Jeudi 31 Décembre 2026\n⏰ Heure : À partir de 21H00\n📍 Lieu : Centre Culturel Les Bambous Idrissa Koné — Bobo-Dioulasso\n\n🎟️ Entrée :\n• Solo : 3 000 F CFA\n• Couple : 5 000 F CFA\n\n🪑 Réservation de table :\n• Table de 04 : 6 000 F CFA\n• Table de 06 : 8 000 F CFA\n• Table de 08+ : 10 000 F CFA\n\n🍽️ Menu du Réveillon :\n• Frites\n• Poulet braisé\n• Merguez\n• Allocos\n• Mouton fourré au couscous (sur inscription)\n• Salade (Crudités)\n\nPartenaires :\n• Association Nyogonben\n• Semaine Nationale de la Culture (SNC)\n\n📞 Contact & Réservations :\n+226 65 31 14 33 / +226 72 48 32 21\n🌐 www.bambousbobo.com",
+    "image": "https://raw.githubusercontent.com/centreculturellesbambous-boop/siteweb-bambous/main/public/images/sada-ba-reveillon-31-dec-2026.jpg"
   }
 ]
