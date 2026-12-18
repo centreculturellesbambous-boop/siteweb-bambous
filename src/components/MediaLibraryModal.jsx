@@ -29,7 +29,8 @@ const DEFAULT_MEDIA_ITEMS = [
     { id: 21, label: 'Atelier de Décoration de Noël aux Bambous', category: 'Cours', url: '/images/atelier-decoration-noel-2026.jpg' },
     { id: 22, label: 'Noël des Enfants aux Bambous (23 Déc. 2026)', category: 'Spectacle', url: '/images/noel-des-enfants-2026.jpg' },
     { id: 23, label: 'Kas Boven en Concert Live (05 Déc. 2026)', category: 'Spectacle', url: '/images/kas-boven-concert-2026.jpg' },
-    { id: 24, label: 'Tremplin des Artistes — Les Frères Unis (04 Déc. 2026)', category: 'Spectacle', url: '/images/freres-unis-decembre-2026.jpg' }
+    { id: 24, label: 'Tremplin des Artistes — Les Frères Unis (04 Déc. 2026)', category: 'Spectacle', url: '/images/freres-unis-decembre-2026.jpg' },
+    { id: 25, label: 'Sada Ba — Concert Live (19 Déc. 2026)', category: 'Spectacle', url: '/images/sada-ba-19-decembre-2026.jpg' }
 ];
 
 const CATEGORIES = ['Tous', 'Bâtiment', 'Spectacle', 'Cours', 'Artistes', 'Vidéo', 'Perso'];
